@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <div class="result-box animate">
+            <h2>Diamond Price Prediction</h2>
+            
+            <p class="price">
+                💎 Predicted Price: 
+                <span id="price-in-usd">${{ price }}</span> | 
+                <span id="price-in-inr"></span>
+            </p>
+
+            <p class="range">
+                📉 Expected Error Range in USD: ± $<span id="mape-in-usd"></span>
+            </p>
+            
+            <p class="range">
+                📉 Expected Error Range in INR: ± ₹<span id="mape-in-inr"></span>
+            </p>
+           
+            <a href="/" class="glow-btn">🔙 Go Back</a>
+        </div>
+    </div>
+
+</body>
+<script>
+    // Predicted price from backend (in USD)
+    let priceInUSD = {{ price }};  // Will be filled by Flask
+
+    // Conversion rate from USD to INR
+    const conversionRate = 82;
+
+    // MAPE in percentage
+    const mapePercentage = 8.30;
+
+    // Convert predicted price and MAPE-based error range to INR and USD
+    let priceInINR = priceInUSD * conversionRate;
+    let mapeErrorInUSD = (priceInUSD * mapePercentage) / 100;
+    let mapeErrorInINR = (priceInINR * mapePercentage) / 100;
+
+    // Update HTML with values
+    document.getElementById('price-in-inr').innerHTML = `₹${priceInINR.toFixed(2)}`;
+    document.getElementById('mape-in-usd').innerHTML = mapeErrorInUSD.toFixed(2);
+    document.getElementById('mape-in-inr').innerHTML = mapeErrorInINR.toFixed(2);
+</script>
+</html>
